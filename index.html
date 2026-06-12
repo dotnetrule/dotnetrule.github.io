@@ -1,254 +1,490 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Roel Verschuijten - Portfolio</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roel Verschuijten — Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-        :root {
-            --grad-start: #667eea;
-            --grad-end: #764ba2;
-        }
+    html { scroll-behavior: smooth; }
 
-        html {
-            scroll-behavior: smooth;
-        }
+    body {
+      background: #F3F5F8;
+      color: #0D1117;
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            background: linear-gradient(135deg, var(--grad-start) 0%, var(--grad-end) 100%);
-            color: #333;
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
+    ::selection { background: #2742F5; color: #F3F5F8; }
 
-        /* Parallax decorative layers (sit behind everything) */
-        .parallax-bg {
-            position: fixed;
-            inset: 0;
-            z-index: -1;
-            overflow: hidden;
-            pointer-events: none;
-        }
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
 
-        .blob {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(60px);
-            opacity: 0.55;
-            will-change: transform;
-        }
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
 
-        .blob-1 {
-            width: 480px;
-            height: 480px;
-            top: -120px;
-            left: -100px;
-            background: radial-gradient(circle at 30% 30%, #8aa0ff, transparent 70%);
-        }
+    /* ── Grid overlay ── */
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(13, 17, 23, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(13, 17, 23, 0.04) 1px, transparent 1px);
+      background-size: 80px 80px;
+    }
 
-        .blob-2 {
-            width: 560px;
-            height: 560px;
-            bottom: -180px;
-            right: -140px;
-            background: radial-gradient(circle at 70% 70%, #9d6fd6, transparent 70%);
-        }
+    /* ── Header ── */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 6vw;
+    }
 
-        .blob-3 {
-            width: 360px;
-            height: 360px;
-            top: 40%;
-            left: 55%;
-            background: radial-gradient(circle at 50% 50%, #b39ddb, transparent 70%);
-        }
+    .logo {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 14px;
+      font-weight: 500;
+      color: #0D1117;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .logo:hover { color: #2742F5; }
 
-        /* Scroll container so the parallax has room to move */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 60px 20px;
-        }
+    nav { display: flex; gap: 28px; }
 
-        .container {
-            background: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(8px);
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            max-width: 600px;
-            width: 100%;
-            padding: 60px 40px;
-            text-align: center;
-            will-change: transform;
-        }
+    .nav-link {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      color: #0D1117;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .nav-link:hover { color: #2742F5; }
 
-        .profile-img {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 5px solid var(--grad-start);
-            margin-bottom: 20px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-        }
+    /* ── Parallax text (shared) ── */
+    .parallax-text {
+      position: absolute;
+      pointer-events: none;
+      user-select: none;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: transparent;
+    }
 
-        h1 {
-            font-size: 2.5em;
-            margin-bottom: 10px;
-            color: #2d3748;
-        }
+    /* ── Hero ── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 6vw;
+    }
 
-        .tagline {
-            font-size: 1.2em;
-            color: #718096;
-            margin-bottom: 40px;
-        }
+    .hero-bg {
+      top: 4vh; right: -4vw;
+      font-size: 30vw;
+      -webkit-text-stroke: 1.5px rgba(13, 17, 23, 0.1);
+    }
 
-        .links-section {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            margin-top: 30px;
-        }
+    .hero-intro {
+      position: relative;
+      margin: 0 0 32px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 14px;
+      color: #2742F5;
+      animation: riseIn 0.8s 0.1s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+    }
 
-        .link-card {
-            background: linear-gradient(135deg, var(--grad-start) 0%, var(--grad-end) 100%);
-            color: white;
-            padding: 20px;
-            border-radius: 12px;
-            text-decoration: none;
-            display: block;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
-        }
+    .cursor {
+      display: inline-block;
+      width: 9px;
+      height: 17px;
+      margin-left: 6px;
+      vertical-align: text-bottom;
+      background: #2742F5;
+      animation: blink 1.1s step-end infinite;
+    }
 
-        .link-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
-        }
+    .hero-name {
+      position: relative;
+      margin: 0;
+      font-size: clamp(56px, 9.5vw, 150px);
+      font-weight: 700;
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      animation: riseIn 0.9s 0.25s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+    }
+    .hero-name .dot { color: #2742F5; }
 
-        .link-card h3 {
-            font-size: 1.3em;
-            margin-bottom: 5px;
-        }
+    .hero-sub {
+      position: relative;
+      margin: 40px 0 0;
+      max-width: 440px;
+      font-size: 17px;
+      line-height: 1.6;
+      color: #5A6472;
+      animation: riseIn 0.9s 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+    }
 
-        .link-card p {
-            font-size: 0.95em;
-            opacity: 0.9;
-        }
+    .scroll-hint {
+      position: absolute;
+      bottom: 32px; left: 6vw;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: #5A6472;
+      animation: riseIn 0.9s 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+    }
 
-        @media (max-width: 600px) {
-            .container {
-                padding: 40px 25px;
-            }
+    /* ── Work ── */
+    #work {
+      position: relative;
+      padding: 14vh 6vw 12vh;
+    }
 
-            h1 {
-                font-size: 2em;
-            }
+    .work-bg {
+      top: -6vh; left: -3vw;
+      font-size: 24vw;
+      -webkit-text-stroke: 1.5px rgba(13, 17, 23, 0.09);
+    }
 
-            .tagline {
-                font-size: 1em;
-            }
+    .section-header {
+      position: relative;
+      display: flex;
+      align-items: baseline;
+      gap: 18px;
+      margin-bottom: 40px;
+    }
 
-            .link-card h3 {
-                font-size: 1.1em;
-            }
+    .section-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      font-weight: 500;
+      color: #2742F5;
+    }
 
-            .link-card p {
-                font-size: 0.85em;
-            }
-        }
+    .section-rule {
+      flex: 1;
+      height: 1px;
+      background: rgba(13, 17, 23, 0.15);
+      align-self: center;
+    }
 
-        /* Accessibility: disable parallax motion when requested */
-        @media (prefers-reduced-motion: reduce) {
-            html {
-                scroll-behavior: auto;
-            }
+    .section-count {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      color: #5A6472;
+    }
 
-            .blob,
-            .container {
-                transform: none !important;
-            }
-        }
-    </style>
+    .cards {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+      padding: 28px;
+      background: #FFFFFF;
+      border: 1px solid rgba(13, 17, 23, 0.12);
+      border-radius: 4px;
+      text-decoration: none;
+      color: #0D1117;
+      transition: transform 0.35s, border-color 0.35s, box-shadow 0.35s;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: #2742F5;
+      box-shadow: 0 16px 40px rgba(13, 17, 23, 0.08);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .card-num {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: #5A6472;
+    }
+    .card-arrow {
+      font-size: 18px;
+      color: #2742F5;
+    }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-title {
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .card-desc {
+      font-size: 15px;
+      line-height: 1.55;
+      color: #5A6472;
+    }
+    .card-url {
+      margin-top: 8px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: #2742F5;
+    }
+
+    /* ── Contact ── */
+    #contact {
+      position: relative;
+      padding: 16vh 6vw 8vh;
+    }
+
+    .contact-bg {
+      top: -4vh; right: -3vw;
+      font-size: 22vw;
+      -webkit-text-stroke: 1.5px rgba(13, 17, 23, 0.09);
+    }
+
+    .contact-label {
+      position: relative;
+      margin: 0 0 28px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      color: #2742F5;
+    }
+
+    .contact-email {
+      position: relative;
+      display: inline-block;
+      font-size: clamp(28px, 4.8vw, 72px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #0D1117;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .contact-email:hover { color: #2742F5; }
+
+    .contact-links {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 48px;
+    }
+
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      background: #FFFFFF;
+      border: 1px solid rgba(13, 17, 23, 0.15);
+      border-radius: 4px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      color: #0D1117;
+      text-decoration: none;
+      transition: background 0.3s, color 0.3s, border-color 0.3s;
+    }
+    .contact-btn:hover {
+      background: #0D1117;
+      color: #F3F5F8;
+      border-color: #0D1117;
+    }
+
+    /* ── Footer ── */
+    footer {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14vh;
+      padding-top: 24px;
+      border-top: 1px solid rgba(13, 17, 23, 0.15);
+    }
+    .footer-text {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: #5A6472;
+    }
+  </style>
 </head>
 <body>
-    <div class="parallax-bg" aria-hidden="true">
-        <div class="blob blob-1" data-speed="0.25"></div>
-        <div class="blob blob-2" data-speed="0.45"></div>
-        <div class="blob blob-3" data-speed="0.15"></div>
+
+  <div class="grid-bg"></div>
+
+  <header>
+    <a href="#" class="logo">~/roelverschuijten.dev</a>
+    <nav>
+      <a href="#work" class="nav-link">work</a>
+      <a href="#contact" class="nav-link">contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section id="hero">
+    <div class="parallax-text hero-bg" data-parallax-speed="0.4">ROEL</div>
+
+    <p class="hero-intro">// developer &mdash; nothing crazy<span class="cursor"></span></p>
+    <h1 class="hero-name">Roel<br>Verschuijten<span class="dot">.</span></h1>
+    <p class="hero-sub">Three projects, four links. Everything I build, in one place.</p>
+    <p class="scroll-hint">scroll &darr;</p>
+  </section>
+
+  <!-- Work -->
+  <section id="work">
+    <div class="parallax-text work-bg" data-parallax-speed="0.3">WORK</div>
+
+    <div class="section-header" data-reveal>
+      <span class="section-label">[ selected work ]</span>
+      <span class="section-rule"></span>
+      <span class="section-count">3 entries</span>
     </div>
 
-    <div class="hero">
-        <div class="container">
-            <img src="https://media.dev.to/cdn-cgi/image/width=320,height=320,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F831500%2F6d540a25-ea3c-4dfc-a61a-2dea14b8c2cd.jpg"
-                 alt="Roel Verschuijten"
-                 class="profile-img">
-
-            <h1>Roel Verschuijten</h1>
-            <p class="tagline">Developer &amp; Creator</p>
-
-            <div class="links-section">
-                <a href="https://dev.to/roelvsio" class="link-card" target="_blank" rel="noopener noreferrer">
-                    <h3>📝 Dev.to Blog</h3>
-                    <p>Read my latest articles and tutorials</p>
-                </a>
-
-                <!-- TODO: replace href="#" with the Ganymede Azure URL -->
-                <a href="#" class="link-card" target="_blank" rel="noopener noreferrer">
-                    <h3>🪐 Ganymede</h3>
-                    <p>My app hosted on Azure</p>
-                </a>
-
-                <a href="https://mtgdecktag.vercel.app/" class="link-card" target="_blank" rel="noopener noreferrer">
-                    <h3>🎮 MTG Deck Tag</h3>
-                    <p>Magic: The Gathering deck builder app</p>
-                </a>
-            </div>
+    <div class="cards">
+      <a class="card" href="https://www.mtgdecktag.com" target="_blank" rel="noopener" data-reveal>
+        <div class="card-top">
+          <span class="card-num">001</span>
+          <span class="card-arrow">&#8599;</span>
         </div>
+        <div class="card-body">
+          <span class="card-title">MTG Decktag</span>
+          <span class="card-desc">Tagging and organising Magic: The Gathering decks.</span>
+          <span class="card-url">mtgdecktag.com</span>
+        </div>
+      </a>
+
+      <a class="card" href="https://ganymede-azd5ayg2fzdrccgx.westeurope-01.azurewebsites.net/" target="_blank" rel="noopener" data-reveal>
+        <div class="card-top">
+          <span class="card-num">002</span>
+          <span class="card-arrow">&#8599;</span>
+        </div>
+        <div class="card-body">
+          <span class="card-title">Ganymede</span>
+          <span class="card-desc">A side project, live and evolving.</span>
+          <span class="card-url">live demo</span>
+        </div>
+      </a>
+
+      <a class="card" href="https://dev.to/roelvsio" target="_blank" rel="noopener" data-reveal>
+        <div class="card-top">
+          <span class="card-num">003</span>
+          <span class="card-arrow">&#8599;</span>
+        </div>
+        <div class="card-body">
+          <span class="card-title">Writing on DEV</span>
+          <span class="card-desc">Articles and notes about building software.</span>
+          <span class="card-url">dev.to/roelvsio</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="parallax-text contact-bg" data-parallax-speed="0.34">SAY&nbsp;HI</div>
+
+    <p class="contact-label" data-reveal>[ contact ]</p>
+    <a class="contact-email" href="mailto:hello@roelverschuijten.dev" data-reveal>hello@roelverschuijten.dev</a>
+
+    <div class="contact-links" data-reveal>
+      <a class="contact-btn" href="https://github.com/roelvsio" target="_blank" rel="noopener">github &#8599;</a>
+      <a class="contact-btn" href="https://www.linkedin.com/in/roelverschuijten" target="_blank" rel="noopener">linkedin &#8599;</a>
+      <a class="contact-btn" href="#">cv &darr;</a>
     </div>
 
-    <script>
-        // Lightweight, dependency-free parallax: move decorative layers at
-        // different rates as the page scrolls. Respects reduced-motion.
-        (function () {
-            var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            if (reduceMotion) return;
+    <footer>
+      <span class="footer-text">&copy; 2026 Roel Verschuijten</span>
+      <span class="footer-text">roelverschuijten.dev</span>
+    </footer>
+  </section>
 
-            var blobs = Array.prototype.slice.call(document.querySelectorAll('.blob'));
-            var container = document.querySelector('.container');
-            var ticking = false;
+  <script>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      // Parallax
+      const parallaxEls = [];
 
-            function update() {
-                var y = window.scrollY || window.pageYOffset;
-                blobs.forEach(function (blob) {
-                    var speed = parseFloat(blob.getAttribute('data-speed')) || 0.2;
-                    blob.style.transform = 'translateY(' + (y * speed) + 'px)';
-                });
-                if (container) {
-                    container.style.transform = 'translateY(' + (y * -0.08) + 'px)';
-                }
-                ticking = false;
-            }
+      function collectParallax() {
+        parallaxEls.length = 0;
+        document.querySelectorAll('[data-parallax-speed]').forEach(el => {
+          el.style.transform = '';
+          const r = el.getBoundingClientRect();
+          const top = r.top + window.scrollY;
+          parallaxEls.push({
+            el,
+            speed: parseFloat(el.dataset.parallaxSpeed) || 0.3,
+            center: top + r.height / 2
+          });
+        });
+      }
 
-            window.addEventListener('scroll', function () {
-                if (!ticking) {
-                    window.requestAnimationFrame(update);
-                    ticking = true;
-                }
-            }, { passive: true });
+      collectParallax();
 
-            update();
-        })();
-    </script>
+      let ticking = false;
+      function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          const vh = window.innerHeight;
+          const sy = window.scrollY;
+          for (const p of parallaxEls) {
+            const y = (sy + vh / 2 - p.center) * p.speed;
+            p.el.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)';
+          }
+          ticking = false;
+        });
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', () => { collectParallax(); onScroll(); });
+      onScroll();
+
+      // Scroll reveal
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            e.target.style.opacity = '1';
+            e.target.style.transform = 'translateY(0)';
+            io.unobserve(e.target);
+          }
+        }
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('[data-reveal]').forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight * 0.92) return;
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(28px)';
+        el.style.transition = 'opacity 0.7s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1)';
+        io.observe(el);
+      });
+    }
+  </script>
+
 </body>
 </html>
