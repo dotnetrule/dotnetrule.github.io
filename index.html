@@ -12,25 +12,83 @@
             box-sizing: border-box;
         }
 
+        :root {
+            --grad-start: #667eea;
+            --grad-end: #764ba2;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, var(--grad-start) 0%, var(--grad-end) 100%);
+            color: #333;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Parallax decorative layers (sit behind everything) */
+        .parallax-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.55;
+            will-change: transform;
+        }
+
+        .blob-1 {
+            width: 480px;
+            height: 480px;
+            top: -120px;
+            left: -100px;
+            background: radial-gradient(circle at 30% 30%, #8aa0ff, transparent 70%);
+        }
+
+        .blob-2 {
+            width: 560px;
+            height: 560px;
+            bottom: -180px;
+            right: -140px;
+            background: radial-gradient(circle at 70% 70%, #9d6fd6, transparent 70%);
+        }
+
+        .blob-3 {
+            width: 360px;
+            height: 360px;
+            top: 40%;
+            left: 55%;
+            background: radial-gradient(circle at 50% 50%, #b39ddb, transparent 70%);
+        }
+
+        /* Scroll container so the parallax has room to move */
+        .hero {
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 20px;
-            color: #333;
+            padding: 60px 20px;
         }
 
         .container {
-            background: white;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
             border-radius: 20px;
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
             max-width: 600px;
             width: 100%;
             padding: 60px 40px;
             text-align: center;
+            will-change: transform;
         }
 
         .profile-img {
@@ -38,7 +96,7 @@
             height: 150px;
             border-radius: 50%;
             object-fit: cover;
-            border: 5px solid #667eea;
+            border: 5px solid var(--grad-start);
             margin-bottom: 20px;
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
         }
@@ -63,7 +121,7 @@
         }
 
         .link-card {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, var(--grad-start) 0%, var(--grad-end) 100%);
             color: white;
             padding: 20px;
             border-radius: 12px;
@@ -88,35 +146,6 @@
             opacity: 0.9;
         }
 
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            margin-top: 30px;
-            flex-wrap: wrap;
-        }
-
-        .social-link {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: #f7fafc;
-            color: #667eea;
-            text-decoration: none;
-            font-size: 1.5em;
-            transition: all 0.3s ease;
-            border: 2px solid #e2e8f0;
-        }
-
-        .social-link:hover {
-            background: #667eea;
-            color: white;
-            transform: scale(1.1);
-        }
-
         @media (max-width: 600px) {
             .container {
                 padding: 40px 25px;
@@ -138,46 +167,88 @@
                 font-size: 0.85em;
             }
         }
+
+        /* Accessibility: disable parallax motion when requested */
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .blob,
+            .container {
+                transform: none !important;
+            }
+        }
     </style>
 </head>
 <body>
-    <div class="container">
-        <img src="https://media.dev.to/cdn-cgi/image/width=320,height=320,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F831500%2F6d540a25-ea3c-4dfc-a61a-2dea14b8c2cd.jpg" 
-             alt="Roel Verschuijten" 
-             class="profile-img">
-        
-        <h1>Roel Verschuijten</h1>
-        <p class="tagline">Developer & Creator</p>
+    <div class="parallax-bg" aria-hidden="true">
+        <div class="blob blob-1" data-speed="0.25"></div>
+        <div class="blob blob-2" data-speed="0.45"></div>
+        <div class="blob blob-3" data-speed="0.15"></div>
+    </div>
 
-        <div class="links-section">
-            <a href="https://dev.to/iamrule" class="link-card" target="_blank" rel="noopener noreferrer">
-                <h3>📝 Dev.to Blog</h3>
-                <p>Read my latest articles and tutorials</p>
-            </a>
+    <div class="hero">
+        <div class="container">
+            <img src="https://media.dev.to/cdn-cgi/image/width=320,height=320,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F831500%2F6d540a25-ea3c-4dfc-a61a-2dea14b8c2cd.jpg"
+                 alt="Roel Verschuijten"
+                 class="profile-img">
 
-            <a href="https://mtgdecktag.vercel.app/" class="link-card" target="_blank" rel="noopener noreferrer">
-                <h3>🎮 MTG Deck Tag</h3>
-                <p>Magic: The Gathering deck builder app</p>
-            </a>
+            <h1>Roel Verschuijten</h1>
+            <p class="tagline">Developer &amp; Creator</p>
 
-            <a href="https://www.tiktok.com/@infinitescrolldesigns" class="link-card" target="_blank" rel="noopener noreferrer">
-                <h3>🎨 InfiniteScrollDesigns</h3>
-                <p>AI-generated mobile wallpapers on TikTok</p>
-            </a>
-        </div>
+            <div class="links-section">
+                <a href="https://dev.to/roelvsio" class="link-card" target="_blank" rel="noopener noreferrer">
+                    <h3>📝 Dev.to Blog</h3>
+                    <p>Read my latest articles and tutorials</p>
+                </a>
 
-        <div class="social-links">
-            <a href="https://twitter.com/iamrule" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
-                </svg>
-            </a>
-            <a href="https://dev.to/iamrule" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Dev.to">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M7.42 10.05c-.18-.16-.46-.23-.84-.23H6l.02 2.44.04 2.45.56-.02c.41 0 .63-.07.83-.26.24-.24.26-.36.26-2.2 0-1.91-.02-1.96-.29-2.18zM0 4.94v14.12h24V4.94H0zM8.56 15.3c-.44.58-1.06.77-2.53.77H4.71V8.53h1.4c1.67 0 2.16.18 2.6.9.27.43.29.6.32 2.57.05 2.23-.02 2.73-.47 3.3zm5.09-5.47h-2.47v1.77h1.52v1.28l-.72.04-.75.03v1.77l1.22.03 1.2.04v1.28h-1.6c-1.53 0-1.6-.01-1.87-.3l-.3-.28v-3.16c0-3.02.01-3.18.25-3.48.23-.31.25-.31 1.88-.31h1.64v1.3zm4.68 5.45c-.17.43-.64.79-1 .79-.18 0-.45-.15-.67-.39-.32-.32-.45-.63-.82-2.08l-.9-3.39-.45-1.67h.76c.4 0 .75.02.75.05 0 .06 1.16 4.54 1.26 4.83.04.15.32-.7.73-2.3l.66-2.52.74-.04c.4-.02.73 0 .73.04 0 .14-1.67 6.38-1.8 6.68z"/>
-                </svg>
-            </a>
+                <!-- TODO: replace href="#" with the Ganymede Azure URL -->
+                <a href="#" class="link-card" target="_blank" rel="noopener noreferrer">
+                    <h3>🪐 Ganymede</h3>
+                    <p>My app hosted on Azure</p>
+                </a>
+
+                <a href="https://mtgdecktag.vercel.app/" class="link-card" target="_blank" rel="noopener noreferrer">
+                    <h3>🎮 MTG Deck Tag</h3>
+                    <p>Magic: The Gathering deck builder app</p>
+                </a>
+            </div>
         </div>
     </div>
+
+    <script>
+        // Lightweight, dependency-free parallax: move decorative layers at
+        // different rates as the page scrolls. Respects reduced-motion.
+        (function () {
+            var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (reduceMotion) return;
+
+            var blobs = Array.prototype.slice.call(document.querySelectorAll('.blob'));
+            var container = document.querySelector('.container');
+            var ticking = false;
+
+            function update() {
+                var y = window.scrollY || window.pageYOffset;
+                blobs.forEach(function (blob) {
+                    var speed = parseFloat(blob.getAttribute('data-speed')) || 0.2;
+                    blob.style.transform = 'translateY(' + (y * speed) + 'px)';
+                });
+                if (container) {
+                    container.style.transform = 'translateY(' + (y * -0.08) + 'px)';
+                }
+                ticking = false;
+            }
+
+            window.addEventListener('scroll', function () {
+                if (!ticking) {
+                    window.requestAnimationFrame(update);
+                    ticking = true;
+                }
+            }, { passive: true });
+
+            update();
+        })();
+    </script>
 </body>
 </html>
