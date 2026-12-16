@@ -23,7 +23,7 @@ A single public page, opened from a shared link on desktop or phone. No accounts
 ## Capabilities and Constraints
 
 - Static HTML, CSS and vanilla JS in one `index.html`; no build step. Served by GitHub Pages from `main`, custom domain via `CNAME`.
-- Google Fonts; Google Tag Manager container `GTM-N48W396B` on every page.
+- Google Fonts; Google Tag Manager container `GTM-N48W396B` on every page. Open: no consent notice; depends on what the container fires.
 - No contact route on the site, by the owner's choice: no email, no LinkedIn, no CV, no contact form.
 - The page states this stance plainly rather than implying a contact route (decided after the first critique).
 - `templates/` holds six alternative full-page designs; they are not linked from the main page.
@@ -32,13 +32,14 @@ A single public page, opened from a shared link on desktop or phone. No accounts
 ## Brand Commitments
 
 - Name: Roel Verschuijten. Domain: roelverschuijten.dev.
-- Voice in use on the site (not separately confirmed): understated and dry, "Developer. Nothing crazy."
+- Role, confirmed by the owner: full-stack web developer.
+- Voice in use on the site (not separately confirmed): understated and dry, "Full-stack web developer. Nothing crazy."
 
 ## Evidence on Hand
 
-- MTG Decktag, live at https://www.mtgdecktag.com: tagging and organising Magic: The Gathering decks.
-- Writing on DEV at https://dev.to/roelvsio: articles and notes about building software.
-- Code on GitHub at https://github.com/roelvsio.
+- MTG Decktag, live at https://www.mtgdecktag.com: a Commander and EDH deck analyzer (its own title; headline "What does your deck actually do?"). Homepage screenshot in `assets/mtgdecktag.jpg`, captured 2026-12-16.
+- Writing on DEV at https://dev.to/roelvs (confirmed by the owner): how-to articles on .NET, Vue, testing and coding with AI. The page lists the three latest titles by hand; update them when new posts land.
+- Code on GitHub at https://github.com/roelvsio (carried over from the earlier site; not verified from here).
 - Absent, never fabricate: client list, testimonials, case studies, rates, availability, CV, photos, email address. Ganymede no longer exists and must not appear.
 
 ## Product Principles

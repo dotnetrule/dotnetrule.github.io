@@ -10,14 +10,14 @@
     gtag('js', new Date());
     dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'}); // GTM's page-view trigger listens for this event
   </script>
-  <title>Roel Verschuijten — Developer</title>
-  <meta name="description" content="Roel Verschuijten, developer. MTG Decktag, writing on DEV, and code on GitHub.">
+  <title>Roel Verschuijten — Full-stack web developer</title>
+  <meta name="description" content="Roel Verschuijten, full-stack web developer. MTG Decktag, writing on DEV, and code on GitHub.">
   <meta name="theme-color" content="#0E2B25">
   <link rel="canonical" href="https://www.roelverschuijten.dev/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.roelverschuijten.dev/">
-  <meta property="og:title" content="Roel Verschuijten — Developer">
-  <meta property="og:description" content="Two projects, one GitHub. Everything I build, in one place.">
+  <meta property="og:title" content="Roel Verschuijten — Full-stack web developer">
+  <meta property="og:description" content="A live product, the writing, and the code.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230E2B25' stroke='%23C9A35C' stroke-width='3'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-size='24' fill='%23EBD29A'%3ERV%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,7 +41,7 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; background: var(--smoke); scrollbar-color: var(--brass-lo) var(--smoke); }
     h1, h2, .lines { text-wrap: balance; }
-    section, .pcard, .kc { scroll-margin-top: 110px; } /* focus and anchors clear the fixed header */
+    section, .pcard { scroll-margin-top: 110px; } /* focus and anchors clear the fixed header */
     p { text-wrap: pretty; }
     body {
       color: var(--champagne);
@@ -55,6 +55,7 @@
     ::selection { background: var(--brass); color: var(--ink); }
     :focus-visible { outline: 2px solid var(--brass-hi); outline-offset: 5px; }
     a { color: inherit; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
     /* ── Atmosphere: lacquered backdrop, star layers, grain ── */
     .backdrop { position: fixed; inset: 0; z-index: -3; background: var(--lacquer); }
@@ -96,7 +97,7 @@
     header::before {
       content: ""; position: absolute; inset: 0 0 -36px; z-index: -1; pointer-events: none;
       background: linear-gradient(rgba(12, 7, 9, .62), rgba(12, 7, 9, 0));
-      transition: opacity .5s;
+      transition: opacity .5s, background-color .5s;
     }
     header.light { color: var(--ink); }
     header.light::before { opacity: 0; }
@@ -111,16 +112,16 @@
     .crest::after { content: ""; position: absolute; inset: 4px; border: 1px solid currentColor; border-radius: 50%; opacity: .5; }
     header nav { display: flex; gap: 34px; }
     header nav a {
-      padding: 6px 0;
+      padding: 12px 0;
       font-weight: 500; font-size: 13px; letter-spacing: .24em; text-transform: uppercase;
       text-decoration: none;
-      background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+      background: linear-gradient(currentColor, currentColor) 0 calc(100% - 8px) / 0 1px no-repeat;
       transition: background-size .5s var(--ease);
     }
-    header nav a:hover { background-size: 100% 1px; }
+    header nav a:hover, header nav a[aria-current] { background-size: 100% 1px; }
 
-    /* ── Hero: cards in orbit around the name ── */
-    .hero { position: relative; height: 200vh; }
+    /* ── Hero: the three cards in orbit around the name ── */
+    .hero { position: relative; height: 150vh; }
     .stage {
       position: sticky; top: 0;
       height: 100vh; height: 100svh;
@@ -145,13 +146,12 @@
       width: var(--cw); aspect-ratio: 63 / 88;
       margin: calc(var(--cw) * -.6984) 0 0 calc(var(--cw) / -2);
       transform-style: preserve-3d;
+      cursor: pointer;
     }
     .face { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
     .face.back { transform: rotateY(180deg); background: var(--velvet); }
-    .face.back.up { transform: none; }
-    .oc .face { opacity: var(--fog, 1); }
     .face.back svg { display: block; width: 100%; height: 100%; }
-    .oc .face { border-radius: 7% / 5%; box-shadow: var(--depth); }
+    .oc .face { border-radius: 7% / 5%; box-shadow: var(--depth); opacity: var(--fog, 1); }
     .oc .front {
       display: flex; flex-direction: column; gap: 6%;
       padding: 7%;
@@ -160,8 +160,14 @@
       color: var(--ink);
       container-type: inline-size;
     }
-    .oc .front svg { width: 100%; aspect-ratio: 200 / 160; border-radius: 3px; }
-    .oc .front b { margin-top: 3%; font-family: 'Italiana', serif; font-weight: 400; font-size: 14cqi; line-height: 1.05; text-align: center; }
+    .oc .pic { display: block; width: 100%; aspect-ratio: 200 / 160; border-radius: 3px; object-fit: cover; }
+    .oc .front b { margin-top: 3%; font-family: 'Italiana', serif; font-weight: 400; font-size: max(13px, 14cqi); line-height: 1.05; text-align: center; }
+    .oc .posts-mark {
+      display: grid; place-items: center;
+      background: linear-gradient(#16413A, #081C18);
+      font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 17cqi;
+      color: var(--brass-hi);
+    }
 
     .title {
       position: absolute; left: 0; right: 0; top: 50%;
@@ -172,7 +178,7 @@
     }
     h1 {
       font-family: 'Italiana', serif; font-weight: 400;
-      font-size: clamp(60px, 11vw, 184px);
+      font-size: min(clamp(44px, 11vw, 184px), 22vh); /* 22vh keeps both lines clear of the orbit on short screens */
       line-height: .88;
       letter-spacing: .01em;
       text-shadow: 0 18px 60px rgba(0, 0, 0, .55);
@@ -202,12 +208,12 @@
     @keyframes cue { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
 
     /* ── Work: dealt from a face-down stack ── */
-    .work { position: relative; padding: 20vh 6vw 18vh; }
+    .work { position: relative; padding: 14vh 6vw 18vh; }
     .head {
       display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap;
       gap: 24px 60px;
-      max-width: 960px;
-      margin: 0 auto 10vh;
+      max-width: 1200px;
+      margin: 0 auto 6vh;
     }
     h2 {
       font-family: 'Italiana', serif; font-weight: 400;
@@ -221,9 +227,9 @@
     .deck {
       position: relative;
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: clamp(24px, 4vw, 64px);
-      max-width: 960px;
+      max-width: 1200px;
       margin: 0 auto;
       perspective: 1800px;
     }
@@ -233,6 +239,7 @@
       position: relative;
       display: block;
       aspect-ratio: 63 / 88;
+      border-radius: 18px; /* the focus ring follows the card's corners */
       color: var(--ink);
       text-decoration: none;
       transform-style: preserve-3d;
@@ -251,8 +258,21 @@
     .pcard .front::before { content: ""; position: absolute; inset: 2.6%; border: 1px solid var(--brass); border-radius: 12px; pointer-events: none; }
     .pcard .front::after { content: ""; position: absolute; inset: 3.8%; border: 1px solid rgba(201, 163, 92, .45); border-radius: 9px; pointer-events: none; }
     .art { position: relative; overflow: hidden; aspect-ratio: 200 / 160; border-radius: 8px; box-shadow: 0 0 0 1px rgba(201, 163, 92, .6); }
-    .art svg { display: block; width: 100%; height: 100%; transition: transform 1.4s var(--ease); }
-    .pcard:hover .art svg, .pcard:focus-visible .art svg { transform: scale(1.07); }
+    .art > img, .art > svg { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
+    .pcard:hover .art > *, .pcard:focus-visible .art > * { transform: scale(1.07); }
+    .art.posts {
+      display: flex; flex-direction: column; justify-content: center; gap: 3cqi;
+      padding: 0 6cqi;
+      background: linear-gradient(#16413A, #081C18);
+      color: var(--champagne);
+      list-style: none;
+    }
+    .art.posts li {
+      font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 5.2cqi; line-height: 1.2;
+      transition: transform 1.4s var(--ease);
+    }
+    .art.posts li + li { padding-top: 3cqi; border-top: 1px solid rgba(201, 163, 92, .35); }
+    .pcard:hover .art.posts > *, .pcard:focus-visible .art.posts > * { transform: translateX(1.5cqi); }
     .pcard h3 { margin-top: 7cqi; font-family: 'Italiana', serif; font-weight: 400; font-size: 11.5cqi; line-height: 1; letter-spacing: .01em; }
     .pcard p { margin-top: 3cqi; font-size: 5cqi; line-height: 1.45; color: var(--ink-soft); }
     .go {
@@ -260,24 +280,27 @@
       margin-top: auto;
       padding-top: 3.4cqi;
       border-top: 1px solid rgba(201, 163, 92, .6);
-      font-weight: 500; font-size: 3.8cqi; letter-spacing: .16em; text-transform: uppercase;
+      font-weight: 500; font-size: max(12.5px, 3.8cqi); letter-spacing: .16em; text-transform: uppercase;
       color: var(--velvet);
     }
     .go svg { width: 4.8cqi; height: 4.8cqi; transition: transform .5s var(--ease); }
     .pcard:hover .go svg { transform: translate(3px, -3px); }
-    .shine, .sheen { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .5s; }
-    .shine { background: radial-gradient(circle at var(--gx) var(--gy), rgba(255, 246, 226, .6), transparent 42%); mix-blend-mode: soft-light; }
+    .shine, .sheen { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .5s; mix-blend-mode: soft-light; }
+    .shine { background: radial-gradient(circle at var(--gx) var(--gy), rgba(255, 246, 226, .6), transparent 42%); }
     .sheen {
-      background: linear-gradient(115deg, transparent 32%, rgba(235, 210, 154, .45) 48%, transparent 62%);
+      background: linear-gradient(115deg, transparent 32%, rgba(235, 210, 154, .6) 48%, transparent 62%);
       background-size: 250% 250%;
       background-position: var(--gx) var(--gy);
-      mix-blend-mode: color-dodge;
     }
     .pcard:hover .shine, .pcard:hover .sheen, .pcard:focus-visible .shine, .pcard:focus-visible .sheen { opacity: 1; }
 
     /* ── Interlude: a planet rises behind the line ── */
-    .interlude { position: relative; height: 240vh; }
-    .i-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; place-items: start center; }
+    .interlude { position: relative; height: 150vh; }
+    .i-stage {
+      position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
+      display: grid; place-items: start center;
+      mask-image: linear-gradient(#000 78%, transparent); /* the planet sinks out instead of being sliced off */
+    }
     .giant {
       position: absolute; left: 50%; top: 0;
       width: min(120vw, 960px); aspect-ratio: 1;
@@ -299,8 +322,8 @@
     .lines .row { display: block; }
     .lines em { font-family: 'Bodoni Moda', serif; font-style: italic; color: var(--brass-hi); }
 
-    /* ── Contact: an arched doorway onto the front desk ── */
-    .contact { position: relative; padding-top: 12vh; }
+    /* ── End: an arched marble doorway, and the stance on contact ── */
+    .end { position: relative; padding-top: 12vh; }
     .arch {
       position: relative;
       width: 100%;
@@ -312,63 +335,32 @@
       box-shadow: 0 -30px 90px rgba(0, 0, 0, .45);
     }
     .arch :focus-visible { outline-color: var(--velvet); }
-    .arch-in { position: relative; width: 100vw; margin-left: calc(50% - 50vw); padding: 22vh 6vw 0; }
+    .arch-in { position: relative; width: 100vw; margin-left: calc(50% - 50vw); padding: 22vh 6vw 0; text-align: center; }
     .arch-in::before {
       content: ""; position: absolute; inset: 0; pointer-events: none;
       background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 1100'><filter id='m' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.0012 .006' numOctaves='5' seed='7'/><feColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .38 1 0 0 0 0'/><feComponentTransfer><feFuncA type='table' tableValues='0 0 0 0 0 0 0 0 0 .75 0 0 .35 0 0 0 0 0 0 0 0'/></feComponentTransfer><feGaussianBlur stdDeviation='.6'/></filter><rect x='-500' y='-700' width='2600' height='2500' filter='url(%23m)' opacity='.7' transform='rotate(-24 800 550)'/></svg>") center / cover;
     }
     .arch-in > * { position: relative; }
-    .desk {
-      display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
-      align-items: center;
-      gap: 6vw;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
     .arch h2 em { color: var(--velvet); }
-    .intro { max-width: 36ch; margin-top: 20px; font-size: 20px; color: var(--ink-soft); }
-    .keys { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 8vh; }
-    .kc {
-      --r: -4deg;
-      position: relative;
-      display: flex; flex-direction: column; justify-content: flex-end; gap: 4px;
-      width: 252px; height: 158px;
-      padding: 58px 20px 18px;
-      border-radius: 10px;
-      background: var(--velvet);
-      color: var(--champagne);
-      text-decoration: none;
-      box-shadow: var(--depth);
-      transform: rotate(var(--r));
-      transition: transform .6s var(--ease), box-shadow .6s var(--ease);
-    }
-    .kc::before { content: ""; position: absolute; left: 0; right: 0; top: 14px; height: 16px; background: rgba(0, 0, 0, .55); }
-    .kc .chip { position: absolute; top: 46px; right: 20px; width: 30px; height: 23px; border-radius: 4px; background: linear-gradient(135deg, var(--brass-hi), var(--brass-lo)); }
-    .kc span { display: flex; align-items: center; gap: 8px; font-weight: 500; font-size: 13px; letter-spacing: .22em; text-transform: uppercase; }
-    .kc span svg { width: 12px; height: 12px; }
-    .kc small { font-size: 14px; letter-spacing: .03em; color: var(--champagne-dim); }
-    .kc:hover, .kc:focus-visible { transform: translateY(-12px) rotate(0deg); box-shadow: 0 2px 4px rgba(10, 4, 6, .3), 0 24px 40px rgba(10, 4, 6, .35), 0 60px 100px rgba(10, 4, 6, .4); }
-    .fob { position: relative; justify-self: center; width: min(300px, 60vw); aspect-ratio: 3 / 5; }
-    .fob svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-    /* its own layer around the pivot (150, 26), so the sway is composited instead of re-laying out the SVG */
-    #swing { transform-origin: 50% 5.2%; will-change: transform; filter: drop-shadow(0 30px 30px rgba(26, 18, 20, .35)); }
-
-    footer {
+    .intro { max-width: 36ch; margin: 28px auto 0; font-size: 20px; color: var(--ink-soft); }
+    .colophon {
       display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px;
       max-width: 1200px;
-      margin: 14vh auto 0;
+      margin: 18vh auto 0;
       padding: 22px 0 36px;
       border-top: 1px solid rgba(26, 18, 20, .18);
       font-size: 15px;
       color: var(--ink-soft);
     }
 
+    @media (max-width: 1080px) {
+      .deck { grid-template-columns: 1fr; max-width: 420px; gap: 40px; }
+    }
     @media (max-width: 900px) {
       header nav { gap: 22px; }
-      .deck { grid-template-columns: 1fr; max-width: 420px; gap: 40px; }
-      .desk { grid-template-columns: 1fr; }
-      .fob { width: 220px; }
+      /* a solid band: the scroll-linked scenes pass right under the nav on a phone */
+      header::before { inset: 0; background: rgba(12, 7, 9, .85); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+      header.light::before { opacity: 1; background-color: rgba(243, 231, 206, .88); }
       .orbit { --oy: 15vh; }
       .title { top: 42%; }
       .arch-in { padding-top: 16vh; }
@@ -389,12 +381,7 @@
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
-      <linearGradient id="brassG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A6A2E"/><stop offset=".35" stop-color="#EBD29A"/><stop offset=".55" stop-color="#C9A35C"/><stop offset=".72" stop-color="#F4E2B0"/><stop offset="1" stop-color="#8A6A2E"/></linearGradient>
       <radialGradient id="velvetG" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#7A1F33"/><stop offset=".55" stop-color="#4A0F1E"/><stop offset="1" stop-color="#2A0812"/></radialGradient>
-      <linearGradient id="lacquerG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16413A"/><stop offset="1" stop-color="#081C18"/></linearGradient>
-      <radialGradient id="oxPlanet" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#F0C9B8"/><stop offset=".35" stop-color="#B5525A"/><stop offset=".72" stop-color="#5A1424"/><stop offset="1" stop-color="#22060E"/></radialGradient>
-      <radialGradient id="glowG"><stop offset="0" stop-color="#FFF4D6" stop-opacity=".9"/><stop offset="1" stop-color="#FFF4D6" stop-opacity="0"/></radialGradient>
-      <linearGradient id="tailG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#EBD29A" stop-opacity="0"/><stop offset="1" stop-color="#FFF4D6"/></linearGradient>
       <radialGradient id="giantG" cx=".34" cy=".26" r=".82"><stop offset="0" stop-color="#FBEBDD"/><stop offset=".12" stop-color="#E6C2B4"/><stop offset=".32" stop-color="#B06A62"/><stop offset=".56" stop-color="#5A1424"/><stop offset=".86" stop-color="#22070F"/><stop offset="1" stop-color="#120408"/></radialGradient>
       <radialGradient id="limbG"><stop offset=".9" stop-color="#E6C2B4" stop-opacity="0"/><stop offset="1" stop-color="#E6C2B4" stop-opacity=".35"/></radialGradient>
 
@@ -413,36 +400,16 @@
         <text x="63" y="95" text-anchor="middle" font-family="Italiana, serif" font-size="20" fill="#EBD29A" letter-spacing="1">RV</text>
       </symbol>
 
-      <!-- MTG Decktag: a ringed oxblood planet -->
-      <symbol id="art-ring" viewBox="0 0 200 160">
-        <rect width="200" height="160" fill="url(#lacquerG)"/>
-        <g fill="#F3E7CE"><circle cx="18" cy="20" r="1"/><circle cx="60" cy="12" r=".8"/><circle cx="168" cy="26" r="1.2"/><circle cx="150" cy="132" r=".9"/><circle cx="30" cy="128" r="1.1"/><circle cx="182" cy="96" r=".7"/></g>
-        <ellipse cx="104" cy="84" rx="80" ry="15" fill="none" stroke="url(#brassG)" stroke-width="4" transform="rotate(-14 104 84)" opacity=".75"/>
-        <circle cx="104" cy="84" r="40" fill="url(#oxPlanet)"/>
-        <path d="M24 84 A80 15 0 0 0 184 84" fill="none" stroke="url(#brassG)" stroke-width="4" transform="rotate(-14 104 84)"/>
-      </symbol>
-
-      <!-- Writing: a brass comet across the lacquer -->
-      <symbol id="art-comet" viewBox="0 0 200 160">
-        <rect width="200" height="160" fill="url(#lacquerG)"/>
-        <g fill="#F3E7CE"><circle cx="24" cy="24" r="1"/><circle cx="88" cy="18" r=".8"/><circle cx="40" cy="80" r=".9"/><circle cx="120" cy="120" r="1"/><circle cx="182" cy="16" r=".7"/></g>
-        <path d="M28 132 L148 44" stroke="url(#tailG)" stroke-width="12" stroke-linecap="round" opacity=".55"/>
-        <path d="M44 132 L150 46" stroke="url(#tailG)" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="150" cy="44" r="24" fill="url(#glowG)"/>
-        <circle cx="150" cy="44" r="7" fill="#FFF4D6"/>
-        <circle cx="186" cy="152" r="34" fill="url(#oxPlanet)"/>
-      </symbol>
-
-      <!-- link cards for the orbit -->
+      <!-- GitHub: a branch glyph on card stock -->
       <symbol id="art-git" viewBox="0 0 200 160"><rect width="200" height="160" fill="#E9DCC0"/><g transform="translate(70 50) scale(2.5)" fill="none" stroke="#4A0F1E" stroke-width="1.3" stroke-linecap="round"><circle cx="7" cy="5" r="2.2"/><circle cx="7" cy="19" r="2.2"/><circle cx="17" cy="9" r="2.2"/><path d="M7 7.2v9.6M17 11.2c0 4-5 3.4-8.6 6.2"/></g></symbol>
     </defs>
   </svg>
 
   <header>
     <a class="crest" href="#top" aria-label="Back to top">RV</a>
-    <nav aria-label="Sections">
+    <nav aria-label="Main">
       <a href="#work">Work</a>
-      <a href="#contact">Contact</a>
+      <a href="https://github.com/roelvsio" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span><span class="sr"> (opens in new tab)</span></a>
     </nav>
   </header>
 
@@ -456,7 +423,7 @@
           </div>
           <div class="title">
             <h1 id="name"><span>Roel</span> <span>Verschuijten</span></h1>
-            <p class="lede">Developer. Nothing crazy.</p>
+            <p class="lede">Full-stack web developer. Nothing crazy.</p>
           </div>
         </div>
         <p class="cue" aria-hidden="true">Scroll</p>
@@ -465,18 +432,19 @@
 
     <section class="work" id="work" data-bg="#4A0F1E" style="--sbg:#4A0F1E" aria-labelledby="work-title">
       <div class="head">
-        <h2 id="work-title">In <em>residence</em></h2>
-        <p>Two projects, one GitHub. Everything I build, in one place.</p>
+        <h2 id="work-title">The <em>work</em></h2>
+        <p>Three things you can open right now: a live product, the writing, and the code.</p>
       </div>
 
       <div class="deck">
         <div class="slot"><div class="deal">
           <a class="pcard" href="https://www.mtgdecktag.com" target="_blank" rel="noopener">
             <div class="face front">
-              <div class="art"><svg viewBox="0 0 200 160" aria-hidden="true"><use href="#art-ring"/></svg></div>
+              <div class="art"><img src="assets/mtgdecktag.jpg" alt="The MTG Decktag homepage" width="800" height="640" loading="lazy" decoding="async"></div>
               <h3>MTG Decktag</h3>
-              <p>Tagging and organising Magic: The Gathering decks.</p>
+              <p>A Commander and EDH deck analyzer: what does your deck actually do?</p>
               <span class="go">mtgdecktag.com <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+              <span class="sr"> (opens in new tab)</span>
               <span class="shine"></span><span class="sheen"></span>
             </div>
             <div class="face back" aria-hidden="true"><svg viewBox="0 0 126 176"><use href="#deco"/></svg></div>
@@ -484,12 +452,31 @@
         </div></div>
 
         <div class="slot"><div class="deal">
-          <a class="pcard" href="https://dev.to/roelvsio" target="_blank" rel="noopener">
+          <a class="pcard" href="https://dev.to/roelvs" target="_blank" rel="noopener">
             <div class="face front">
-              <div class="art"><svg viewBox="0 0 200 160" aria-hidden="true"><use href="#art-comet"/></svg></div>
+              <ul class="art posts" aria-label="Latest articles">
+                <li>Your AI is editing your migration files</li>
+                <li>How to use Claude code</li>
+                <li>Analyze Your MTG Deck in Seconds with MTGDeckTag.com</li>
+              </ul>
               <h3>Writing on DEV</h3>
-              <p>Articles and notes about building software.</p>
-              <span class="go">dev.to/roelvsio <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+              <p>How-to articles on .NET, Vue and coding with AI.</p>
+              <span class="go">dev.to/roelvs <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+              <span class="sr"> (opens in new tab)</span>
+              <span class="shine"></span><span class="sheen"></span>
+            </div>
+            <div class="face back" aria-hidden="true"><svg viewBox="0 0 126 176"><use href="#deco"/></svg></div>
+          </a>
+        </div></div>
+
+        <div class="slot"><div class="deal">
+          <a class="pcard" href="https://github.com/roelvsio" target="_blank" rel="noopener">
+            <div class="face front">
+              <div class="art"><svg viewBox="0 0 200 160" aria-hidden="true"><use href="#art-git"/></svg></div>
+              <h3>GitHub</h3>
+              <p>Public repositories and the code behind them.</p>
+              <span class="go">github.com/roelvsio <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+              <span class="sr"> (opens in new tab)</span>
               <span class="shine"></span><span class="sheen"></span>
             </div>
             <div class="face back" aria-hidden="true"><svg viewBox="0 0 126 176"><use href="#deco"/></svg></div>
@@ -515,60 +502,26 @@
           </svg>
         </div>
         <p class="lines">
-          <span class="row"><span class="w">Two</span> <span class="w">projects.</span></span>
-          <span class="row"><span class="w">One</span> <span class="w">GitHub.</span></span>
+          <span class="row"><span class="w">Write</span> <span class="w">it</span> <span class="w">down.</span></span>
+          <span class="row"><span class="w">Ship</span> <span class="w">it.</span></span>
           <span class="row"><em><span class="w">Nothing</span> <span class="w">crazy.</span></em></span>
         </p>
       </div>
     </section>
+  </main>
 
-    <section class="contact" id="contact" data-bg="#151014" style="--sbg:#151014" aria-labelledby="contact-title">
-      <div class="arch">
-        <div class="arch-in">
-          <div class="desk">
-            <div>
-              <h2 id="contact-title">Front <em>desk</em></h2>
-              <p class="intro">Questions, ideas, a good deck list. Find me on GitHub.</p>
-              <div class="keys">
-                <a class="kc" href="https://github.com/roelvsio" target="_blank" rel="noopener"><i class="chip"></i><span>GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></span><small>github.com/roelvsio</small></a>
-              </div>
-            </div>
-
-            <div class="fob" aria-hidden="true">
-              <svg viewBox="0 0 300 500">
-                <rect x="118" y="0" width="64" height="14" rx="4" fill="url(#brassG)"/>
-                <rect x="146" y="12" width="8" height="16" fill="#8A6A2E"/>
-              </svg>
-              <svg viewBox="0 0 300 500" id="swing">
-                <circle cx="150" cy="44" r="18" fill="none" stroke="url(#brassG)" stroke-width="6"/>
-                <g transform="rotate(20 150 44)">
-                  <circle cx="150" cy="78" r="18" fill="none" stroke="#B8914C" stroke-width="8"/>
-                  <rect x="145" y="94" width="10" height="130" rx="3" fill="#C9A35C"/>
-                  <path d="M155 190 h18 v10 h-10 v8 h14 v10 h-22 z" fill="#C9A35C"/>
-                </g>
-                <g transform="rotate(-6 150 44)">
-                  <rect x="146" y="58" width="8" height="34" rx="3" fill="#8A6A2E"/>
-                  <path d="M150 80 C196 80 210 130 210 200 C210 330 172 450 150 462 C128 450 90 330 90 200 C90 130 104 80 150 80 Z" fill="url(#velvetG)" stroke="#C9A35C" stroke-width="3"/>
-                  <path d="M150 92 C188 92 198 136 198 200 C198 320 166 432 150 444 C134 432 102 320 102 200 C102 136 112 92 150 92 Z" fill="none" stroke="#EBD29A" stroke-width="1" opacity=".6"/>
-                  <circle cx="150" cy="102" r="7" fill="#E9DCC0" stroke="#C9A35C" stroke-width="2"/>
-                  <text x="150" y="170" text-anchor="middle" font-family="Jost, sans-serif" font-weight="500" font-size="13" letter-spacing="5" fill="#C9A35C">ROOM</text>
-                  <text x="150" y="254" text-anchor="middle" font-family="Italiana, serif" font-size="60" fill="#F3E7CE">404</text>
-                  <text x="150" y="290" text-anchor="middle" font-family="Bodoni Moda, serif" font-style="italic" font-size="21" fill="#EBD29A">not found</text>
-                  <path d="M122 322 H178" stroke="#C9A35C" stroke-width="1"/>
-                  <text x="150" y="352" text-anchor="middle" font-family="Jost, sans-serif" font-weight="500" font-size="11" letter-spacing="3" fill="#CDBFA6">ROEL V.</text>
-                </g>
-              </svg>
-            </div>
-          </div>
-
-          <footer>
-            <span>&copy; 2026 Roel Verschuijten</span>
-            <span>Checked in at roelverschuijten.dev</span>
-          </footer>
+  <footer class="end" data-bg="#151014" style="--sbg:#151014" aria-labelledby="end-title">
+    <div class="arch">
+      <div class="arch-in">
+        <h2 id="end-title">That's <em>all</em>.</h2>
+        <p class="intro">No contact form and no inbox, on purpose. Everything worth showing you is linked above.</p>
+        <div class="colophon">
+          <span>&copy; 2026 Roel Verschuijten</span>
+          <span>roelverschuijten.dev</span>
         </div>
       </div>
-    </section>
-  </main>
+    </div>
+  </footer>
 
   <script>
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -581,31 +534,41 @@
 
     const hero = $('.hero'), scene = $('.scene'), title = $('.title'), cue = $('.cue');
     const stage = $('.stage'), orbit = $('.orbit'), inter = $('.interlude'), giant = $('.giant'), arch = $('.arch'), archIn = $('.arch-in');
-    const header = $('header'), swing = $('#swing'), backdropEl = $('.backdrop'), deck = $('.deck');
-    const words = $$('.lines .w'), linesEl = $('.lines');
+    const header = $('header'), backdropEl = $('.backdrop'), deck = $('.deck'), work = $('#work'), workLink = $('nav a[href="#work"]');
+    const words = $$('.lines .w'), linesEl = $('.lines'), pcards = $$('.pcard');
 
-    // Six cards in orbit: the three real ones, each followed by a face-down card
-    const OC = [['art-ring', 'MTG Decktag'], null, ['art-git', 'GitHub'], null, ['art-comet', 'Writing'], null];
+    // The same three cards orbit the name; clicking one scrolls to it in the deck
+    const OC = [
+      '<img class="pic" src="assets/mtgdecktag.jpg" alt=""><b>MTG Decktag</b>',
+      '<span class="pic posts-mark">How to…</span><b>Writing</b>',
+      '<svg class="pic" viewBox="0 0 200 160"><use href="#art-git"/></svg><b>GitHub</b>',
+    ];
     const back = `<div class="face back"><svg viewBox="0 0 126 176"><use href="#deco"/></svg></div>`;
-    orbit.insertAdjacentHTML('beforeend', OC.map((c) => `<div class="oc">${c
-      ? `<div class="face front"><svg viewBox="0 0 200 160"><use href="#${c[0]}"/></svg><b>${c[1]}</b></div>`
-      : back.replace('face back', 'face back up')}${back}</div>`).join(''));
+    orbit.insertAdjacentHTML('beforeend', OC.map((c) => `<div class="oc"><div class="face front">${c}</div>${back}</div>`).join(''));
     const ocs = $$('.oc');
+    ocs.forEach((c, i) => c.addEventListener('click', () => pcards[i].closest('.slot').scrollIntoView({ block: 'center' })));
     let R = 420;
     function placeOrbit(base) {
       ocs.forEach((c, i) => {
         const a = base + i * Math.PI * 2 / ocs.length;
         // turn each card outward, but less than radially so side cards still show their face
         c.style.transform = `translate3d(${(R * Math.sin(a)).toFixed(1)}px,0,${(R * .75 * Math.cos(a)).toFixed(1)}px) rotateY(${(a - .6 * Math.sin(a)).toFixed(4)}rad)`;
-        c.style.setProperty('--fog', (.38 + .62 * (Math.cos(a) + 1) / 2).toFixed(3)); // far side recedes into the lacquer
+        c.style.setProperty('--fog', (.25 + .75 * (Math.cos(a) + 1) / 2).toFixed(3)); // far side recedes into the lacquer
       });
     }
 
     // Project cards are dealt face-down from a stack in the middle of the deck
-    const deal = $$('.slot').map((slot, i) => ({ slot, el: slot.firstElementChild, r: [-9, 8][i], dx: 0, top: 0, v: '' }));
+    const deal = $$('.slot').map((slot, i) => ({ slot, el: slot.firstElementChild, r: [-9, 3, 8][i], dx: 0, top: 0, v: '' }));
+    let dealt = false; // keyboard focus finishes the deal at once: a focused card is never face-down
+    deck.addEventListener('focusin', (e) => {
+      dealt = true;
+      // the browser scrolled to the card's face-down position; re-aim at its slot (keyboard only, a click must not scroll)
+      if (e.target.matches(':focus-visible')) e.target.closest('.slot').scrollIntoView({ block: 'center' });
+    });
     function dealCards(y, H) {
       deal.forEach((o, i) => {
-        const t = clamp((H * .95 - (o.top - y)) / (H * .6) - i * .12);
+        // face-up once the slot top is ~56% down the viewport, so the Work link lands on dealt cards
+        const t = dealt ? 1 : clamp((H - (o.top - y)) / (H * .4) - i * .05);
         const e = easeOut(t), f = easeInOut(clamp((t - .3) / .7));
         const v = t >= 1 ? '' :
           `translate3d(${(o.dx * (1 - e)).toFixed(1)}px,${((1 - e) * 260).toFixed(1)}px,${((1 - e) * -220).toFixed(1)}px) rotateZ(${(o.r * (1 - e)).toFixed(2)}deg) rotateY(${(180 * (1 - f)).toFixed(1)}deg)`;
@@ -656,13 +619,14 @@
       if (W !== lastW) { // width only: a height change is just the mobile URL bar
         lastW = W;
         R = Math.min(W * (W < 700 ? .44 : .34), 520);
-        orbit.style.setProperty('--cw', Math.max(92, Math.min(190, W * .12)) + 'px');
+        orbit.style.setProperty('--cw', Math.max(100, Math.min(210, W * .14)) + 'px');
         orbit.style.setProperty('--R', R + 'px');
         const cx = deck.offsetWidth / 2;
         deal.forEach((o) => { o.dx = cx - (o.slot.offsetLeft + o.slot.offsetWidth / 2); });
         stars();
       }
       G.hero = docTop(hero); G.heroH = hero.offsetHeight;
+      G.work = docTop(work); G.workH = work.offsetHeight;
       G.inter = docTop(inter); G.interH = inter.offsetHeight;
       G.arch = docTop(arch); G.giant = giant.offsetWidth; G.linesBottom = linesEl.offsetTop + linesEl.offsetHeight;
       deal.forEach((o) => { o.top = docTop(o.slot); });
@@ -671,9 +635,15 @@
     layout();
     new ResizeObserver(layout).observe(document.body); // resizes, font swaps, anything that moves a section
 
-    const lightHeader = () => header.classList.toggle('light', G.arch - scrollY < 60);
-    addEventListener('scroll', lightHeader, { passive: true });
-    lightHeader();
+    let inWork = false;
+    function onScroll() {
+      const y = scrollY, mid = innerHeight / 2;
+      header.classList.toggle('light', G.arch - y < 60);
+      const now = G.work - y < mid && G.work + G.workH - y > mid;
+      if (now !== inWork) { inWork = now; now ? workLink.setAttribute('aria-current', 'location') : workLink.removeAttribute('aria-current'); }
+    }
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
 
     if (reduce) {
       placeOrbit(Math.PI / 6);
@@ -682,7 +652,7 @@
       addEventListener('pointermove', (e) => { tmx = e.clientX / innerWidth * 2 - 1; tmy = e.clientY / innerHeight * 2 - 1; }, { passive: true });
 
       // Card tilt + brass glare under the pointer
-      if (matchMedia('(hover: hover)').matches) $$('.pcard').forEach((card) => {
+      if (matchMedia('(hover: hover)').matches) pcards.forEach((card) => {
         card.addEventListener('pointermove', (e) => {
           const r = card.getBoundingClientRect();
           const x = clamp((e.clientX - r.left) / r.width), y = clamp((e.clientY - r.top) / r.height);
@@ -699,15 +669,10 @@
         });
       });
 
-      // Key fob: a damped pendulum, nudged by changes in scroll speed and by the pointer
-      let ang = 0, av = 0;
-      $('.fob').addEventListener('pointerenter', () => { av += 90; });
-
-      let last = performance.now(), base = Math.PI / 6, lastY = scrollY, lastVel = 0, archT = -1;
+      let last = performance.now(), base = Math.PI / 6, lastY = scrollY, archT = -1;
       (function frame(now) {
         const dt = Math.min(.05, (now - last) / 1000); last = now;
         const y = scrollY, H = innerHeight, W = innerWidth, vel = y - lastY; lastY = y;
-        const kick = clamp(vel - lastVel, -40, 40); lastVel = vel; // instant jumps (keyboard, anchors) nudge, not fling
         const inView = (top, h) => top - y < H && top + h - y > 0;
         mx += (tmx - mx) * .06; my += (tmy - my) * .06;
 
@@ -717,10 +682,10 @@
           const p = stickyP(G.hero, G.heroH, y, H);
           scene.style.transform = `translateZ(${(p * 260).toFixed(1)}px) rotateX(${(-16 - p * 18 - my * 4).toFixed(2)}deg) rotateY(${(mx * 7).toFixed(2)}deg)`;
           placeOrbit(base);
-          title.style.opacity = (1 - clamp(p * 1.6)).toFixed(3);
-          title.style.transform = `translate3d(0, calc(-80% - ${(p * 120).toFixed(1)}px), ${(p * -200).toFixed(1)}px)`;
+          // the name dims only partly; the stage fade below takes it the rest of the way, with the cards
+          title.style.opacity = (1 - clamp(p * .6)).toFixed(3);
+          title.style.transform = `translate3d(0, calc(-80% - ${(p * 40).toFixed(1)}px), ${(p * -200).toFixed(1)}px)`;
           cue.style.opacity = (1 - clamp(p * 4)).toFixed(3);
-          // fade out as it leaves, no hard clip edge
           stage.style.opacity = clamp((G.hero + G.heroH - y - H * .35) / (H * .65)).toFixed(3);
         }
 
@@ -734,14 +699,14 @@
         // interlude: words light up, the giant rises behind them
         if (inView(G.inter, G.interH)) {
           const q = stickyP(G.inter, G.interH, y, H), N = words.length;
-          words.forEach((w, k) => { w.style.opacity = (.14 + .86 * clamp(q * 1.35 * N - k)).toFixed(3); });
+          words.forEach((w, k) => { w.style.opacity = (.35 + .65 * clamp(q * 1.35 * N - k)).toFixed(3); });
           // the disc (radius .3 of the box) rises until its top clears the last line of words
           const sc = lerp(.86, 1, q), discTop = lerp(H + 40, Math.max(G.linesBottom + 40, H * .5), easeOut(q));
           giant.style.transform = `translate3d(0,${(discTop - G.giant * (.5 - .3 * sc)).toFixed(1)}px,0) scale(${sc.toFixed(3)}) rotate(${lerp(-10, 4, q).toFixed(2)}deg)`;
         }
 
         if (G.arch - y < H) {
-          // contact: the arch widens like a door opening
+          // the arch widens like a door opening
           const t = easeOut(clamp((H - (G.arch - y)) / (H * .85)));
           if (t !== archT) {
             archT = t;
@@ -750,9 +715,6 @@
             arch.style.borderRadius = `${rad}px ${rad}px 0 0`;
             archIn.style.opacity = clamp(t * 1.4 - .2).toFixed(3);
           }
-          av = clamp(av + (-ang * 40 - av * 2.6) * dt + kick * 3, -400, 400);
-          ang = clamp(ang + av * dt, -40, 40);
-          swing.style.transform = `rotate(${(ang + Math.sin(now / 1100) * 1.5).toFixed(2)}deg)`;
         }
 
         requestAnimationFrame(frame);
