@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-16T10:50:14.464Z",
+        "reason": "Agent: italic Bodoni is a one-word accent inside roman Italiana headings, part of the hotel-chic direction the user set; judged intentional in the critique"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-16T10:50:14.472Z",
+        "reason": "Agent: the flagged ul is the DEV card art panel (article titles), the same role as the screenshot frame in the MTG card, not a nested card"
+      }
+    ]
+  }
+}
