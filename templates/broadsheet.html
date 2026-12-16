@@ -8,6 +8,7 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
+    dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'}); // GTM's page-view trigger listens for this event
   </script>
   <title>Roel Verschuijten — Developer (Broadsheet)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">

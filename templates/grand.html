@@ -8,8 +8,17 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
+    dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'}); // GTM's page-view trigger listens for this event
   </script>
   <title>Roel Verschuijten — Developer</title>
+  <meta name="description" content="Roel Verschuijten, developer. Three projects and four links: MTG Decktag, Ganymede and writing on DEV.">
+  <meta name="theme-color" content="#0E2B25">
+  <link rel="canonical" href="https://www.roelverschuijten.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.roelverschuijten.dev/">
+  <meta property="og:title" content="Roel Verschuijten — Developer">
+  <meta property="og:description" content="Three projects and four links. Everything I build, in one place.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230E2B25' stroke='%23C9A35C' stroke-width='3'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-size='24' fill='%23EBD29A'%3ERV%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Bodoni+Moda:ital,opsz,wght@1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -344,7 +353,10 @@
     .kc span { display: flex; align-items: center; gap: 8px; font-weight: 500; font-size: 13px; letter-spacing: .22em; text-transform: uppercase; }
     .kc span svg { width: 12px; height: 12px; }
     .kc:hover, .kc:focus-visible { transform: translateY(-12px) rotate(0deg); box-shadow: 0 2px 4px rgba(10, 4, 6, .3), 0 24px 40px rgba(10, 4, 6, .35), 0 60px 100px rgba(10, 4, 6, .4); }
-    .fob { justify-self: center; width: min(300px, 60vw); filter: drop-shadow(0 30px 30px rgba(26, 18, 20, .35)); }
+    .fob { position: relative; justify-self: center; width: min(300px, 60vw); aspect-ratio: 3 / 5; }
+    .fob svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    /* its own layer around the pivot (150, 26), so the sway is composited instead of re-laying out the SVG */
+    #swing { transform-origin: 50% 5.2%; will-change: transform; filter: drop-shadow(0 30px 30px rgba(26, 18, 20, .35)); }
 
     footer {
       display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px;
@@ -562,10 +574,12 @@
               </div>
             </div>
 
-            <svg class="fob" viewBox="0 0 300 500" aria-hidden="true">
-              <rect x="118" y="0" width="64" height="14" rx="4" fill="url(#brassG)"/>
-              <rect x="146" y="12" width="8" height="16" fill="#8A6A2E"/>
-              <g id="swing">
+            <div class="fob" aria-hidden="true">
+              <svg viewBox="0 0 300 500">
+                <rect x="118" y="0" width="64" height="14" rx="4" fill="url(#brassG)"/>
+                <rect x="146" y="12" width="8" height="16" fill="#8A6A2E"/>
+              </svg>
+              <svg viewBox="0 0 300 500" id="swing">
                 <circle cx="150" cy="44" r="18" fill="none" stroke="url(#brassG)" stroke-width="6"/>
                 <g transform="rotate(20 150 44)">
                   <circle cx="150" cy="78" r="18" fill="none" stroke="#B8914C" stroke-width="8"/>
@@ -583,8 +597,8 @@
                   <path d="M122 322 H178" stroke="#C9A35C" stroke-width="1"/>
                   <text x="150" y="352" text-anchor="middle" font-family="Jost, sans-serif" font-weight="500" font-size="11" letter-spacing="3" fill="#CDBFA6">ROEL V.</text>
                 </g>
-              </g>
-            </svg>
+              </svg>
+            </div>
           </div>
 
           <footer>
@@ -603,11 +617,11 @@
     const lerp = (a, b, t) => a + (b - a) * t;
     const easeOut = (t) => 1 - Math.pow(1 - t, 3);
     const easeInOut = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-    const stickyP = (el) => { const r = el.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); };
+    const stickyP = (top, h, y, H) => clamp((y - top) / (h - H));
 
     const hero = $('.hero'), scene = $('.scene'), title = $('.title'), cue = $('.cue');
     const stage = $('.stage'), orbit = $('.orbit'), inter = $('.interlude'), giant = $('.giant'), arch = $('.arch'), archIn = $('.arch-in');
-    const header = $('header'), swing = $('#swing'), backdropEl = $('.backdrop');
+    const header = $('header'), swing = $('#swing'), backdropEl = $('.backdrop'), deck = $('.deck');
     const words = $$('.lines .w');
 
     // Six cards in orbit: three projects, three ways to reach me
@@ -626,27 +640,30 @@
     }
 
     // Project cards are dealt face-down from a stack in the middle of the deck
-    const deal = $$('.slot').map((slot, i) => ({ slot, el: slot.firstElementChild, r: [-10, 3, 11][i], dx: 0 }));
-    function dealCards() {
-      const H = innerHeight;
+    const deal = $$('.slot').map((slot, i) => ({ slot, el: slot.firstElementChild, r: [-10, 3, 11][i], dx: 0, top: 0, v: '' }));
+    function dealCards(y, H) {
       deal.forEach((o, i) => {
-        const t = clamp((H * .95 - o.slot.getBoundingClientRect().top) / (H * .6) - i * .12);
+        const t = clamp((H * .95 - (o.top - y)) / (H * .6) - i * .12);
         const e = easeOut(t), f = easeInOut(clamp((t - .3) / .7));
-        o.el.style.transform = t >= 1 ? '' :
+        const v = t >= 1 ? '' :
           `translate3d(${(o.dx * (1 - e)).toFixed(1)}px,${((1 - e) * 260).toFixed(1)}px,${((1 - e) * -220).toFixed(1)}px) rotateZ(${(o.r * (1 - e)).toFixed(2)}deg) rotateY(${(180 * (1 - f)).toFixed(1)}deg)`;
+        if (v !== o.v) o.el.style.transform = o.v = v;
       });
     }
 
     // Star layers: box-shadow dots, tiled twice vertically so the parallax can wrap
-    const layers = $$('.stars i'), SPEED = [.04, .12, .26], SIZE = [1, 1.6, 2.4], COUNT = [220, 110, 46];
+    const layers = $$('.stars i'), SPEED = [.04, .12, .26], SIZE = [1, 1.6, 2.4], COUNT = [220, 110, 46], starV = ['', '', ''];
+    let starH = 900;
     function stars() {
-      const W = innerWidth, H = innerHeight;
+      const W = innerWidth;
+      // screen height, not viewport: the mobile URL bar collapsing must not uncover an empty strip
+      starH = Math.max(innerHeight, screen.height || 0);
       layers.forEach((l, k) => {
         const s = [];
         for (let n = 0; n < COUNT[k]; n++) {
-          const x = Math.random() * W | 0, y = Math.random() * H | 0;
+          const x = Math.random() * W | 0, y = Math.random() * starH | 0;
           const c = k === 2 ? 'rgba(235,210,154,.95)' : `rgba(243,231,206,${(.3 + Math.random() * .5).toFixed(2)})`;
-          s.push(`${x}px ${y}px ${c}`, `${x}px ${y + H}px ${c}`);
+          s.push(`${x}px ${y}px ${c}`, `${x}px ${y + starH}px ${c}`);
         }
         l.style.width = l.style.height = SIZE[k] + 'px';
         l.style.boxShadow = s.join();
@@ -655,32 +672,46 @@
 
     // Page colour drifts lacquer → velvet → smoke as sections pass
     const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-    const bgs = $$('[data-bg]').map((el) => ({ el, c: hex(el.dataset.bg) }));
-    function backdrop() {
-      const mid = innerHeight * .55, band = innerHeight * .45;
+    const bgs = $$('[data-bg]').map((el) => ({ el, c: hex(el.dataset.bg), top: 0 }));
+    let bgV = '';
+    function backdrop(y, H) {
+      const mid = H * .55, band = H * .45;
       let i = 0;
-      bgs.forEach((b, k) => { if (b.el.getBoundingClientRect().top <= mid) i = k; });
+      bgs.forEach((b, k) => { if (b.top - y <= mid) i = k; });
       let c = bgs[i].c;
       const n = bgs[i + 1];
-      if (n) { const t = clamp((mid + band - n.el.getBoundingClientRect().top) / band); c = c.map((v, j) => Math.round(lerp(v, n.c[j], t))); }
-      backdropEl.style.background = `rgb(${c})`;
+      if (n) { const t = clamp((mid + band - (n.top - y)) / band); c = c.map((v, j) => Math.round(lerp(v, n.c[j], t))); }
+      const v = `rgb(${c})`;
+      if (v !== bgV) backdropEl.style.background = bgV = v;
     }
 
+    // Geometry in document coordinates, measured on resize only, so animation frames never force a layout
+    const G = {};
+    const docTop = (el) => el.getBoundingClientRect().top + scrollY;
+    let lastW = 0;
     function layout() {
       const W = innerWidth;
-      const cw = Math.max(92, Math.min(190, W * .12));
-      R = Math.min(W * (W < 700 ? .44 : .34), 520);
-      orbit.style.setProperty('--cw', cw + 'px');
-      orbit.style.setProperty('--R', R + 'px');
-      const deck = $('.deck'), cx = deck.offsetWidth / 2;
-      deal.forEach((o) => { o.dx = cx - (o.slot.offsetLeft + o.slot.offsetWidth / 2); });
-      stars();
+      if (W !== lastW) { // width only: a height change is just the mobile URL bar
+        lastW = W;
+        R = Math.min(W * (W < 700 ? .44 : .34), 520);
+        orbit.style.setProperty('--cw', Math.max(92, Math.min(190, W * .12)) + 'px');
+        orbit.style.setProperty('--R', R + 'px');
+        const cx = deck.offsetWidth / 2;
+        deal.forEach((o) => { o.dx = cx - (o.slot.offsetLeft + o.slot.offsetWidth / 2); });
+        stars();
+      }
+      G.hero = docTop(hero); G.heroH = hero.offsetHeight;
+      G.inter = docTop(inter); G.interH = inter.offsetHeight;
+      G.arch = docTop(arch); G.giant = giant.offsetWidth;
+      deal.forEach((o) => { o.top = docTop(o.slot); });
+      bgs.forEach((b) => { b.top = docTop(b.el); });
     }
     layout();
-    let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 150); });
+    new ResizeObserver(layout).observe(document.body); // resizes, font swaps, anything that moves a section
 
-    const lightHeader = () => header.classList.toggle('light', arch.getBoundingClientRect().top < 60);
+    const lightHeader = () => header.classList.toggle('light', G.arch - scrollY < 60);
     addEventListener('scroll', lightHeader, { passive: true });
+    lightHeader();
 
     if (reduce) {
       placeOrbit(Math.PI / 6);
@@ -710,44 +741,55 @@
       let ang = 0, av = 0;
       $('.fob').addEventListener('pointerenter', () => { av += 90; });
 
-      let last = performance.now(), base = Math.PI / 6, lastY = scrollY, lastVel = 0;
+      let last = performance.now(), base = Math.PI / 6, lastY = scrollY, lastVel = 0, archT = -1;
       (function frame(now) {
         const dt = Math.min(.05, (now - last) / 1000); last = now;
-        const y = scrollY, H = innerHeight, vel = y - lastY; lastY = y;
+        const y = scrollY, H = innerHeight, W = innerWidth, vel = y - lastY; lastY = y;
+        const kick = vel - lastVel; lastVel = vel;
+        const inView = (top, h) => top - y < H && top + h - y > 0;
         mx += (tmx - mx) * .06; my += (tmy - my) * .06;
 
         // hero: the camera pushes into the orbit as you scroll
-        const p = stickyP(hero);
         base += dt * (.16 + Math.min(1.2, Math.abs(vel) * .02));
-        scene.style.transform = `translateZ(${(p * 260).toFixed(1)}px) rotateX(${(-16 - p * 18 - my * 4).toFixed(2)}deg) rotateY(${(mx * 7).toFixed(2)}deg)`;
-        placeOrbit(base);
-        title.style.opacity = (1 - clamp(p * 1.6)).toFixed(3);
-        title.style.transform = `translate3d(0, calc(-80% - ${(p * 120).toFixed(1)}px), ${(p * -200).toFixed(1)}px)`;
-        cue.style.opacity = (1 - clamp(p * 4)).toFixed(3);
-        stage.style.opacity = clamp((hero.getBoundingClientRect().bottom - H * .35) / (H * .65)).toFixed(3); // fade out as it leaves, no hard clip edge
+        if (inView(G.hero, G.heroH)) {
+          const p = stickyP(G.hero, G.heroH, y, H);
+          scene.style.transform = `translateZ(${(p * 260).toFixed(1)}px) rotateX(${(-16 - p * 18 - my * 4).toFixed(2)}deg) rotateY(${(mx * 7).toFixed(2)}deg)`;
+          placeOrbit(base);
+          title.style.opacity = (1 - clamp(p * 1.6)).toFixed(3);
+          title.style.transform = `translate3d(0, calc(-80% - ${(p * 120).toFixed(1)}px), ${(p * -200).toFixed(1)}px)`;
+          cue.style.opacity = (1 - clamp(p * 4)).toFixed(3);
+          // fade out as it leaves, no hard clip edge
+          stage.style.opacity = clamp((G.hero + G.heroH - y - H * .35) / (H * .65)).toFixed(3);
+        }
 
         layers.forEach((l, k) => {
-          l.style.transform = `translate3d(${(-mx * (k + 1) * 10).toFixed(1)}px,${(-((y * SPEED[k]) % H) - my * (k + 1) * 6).toFixed(1)}px,0)`;
+          const v = `translate3d(${(-mx * (k + 1) * 10).toFixed(1)}px,${(-((y * SPEED[k]) % starH) - my * (k + 1) * 6).toFixed(1)}px,0)`;
+          if (v !== starV[k]) l.style.transform = starV[k] = v;
         });
-        backdrop();
-        dealCards();
+        backdrop(y, H);
+        dealCards(y, H);
 
         // interlude: words light up, the giant rises behind them
-        const q = stickyP(inter), N = words.length;
-        words.forEach((w, k) => { w.style.opacity = (.14 + .86 * clamp(q * 1.35 * N - k)).toFixed(3); });
-        const gs = giant.offsetWidth;
-        giant.style.transform = `translate3d(0,${lerp(H * .8, H * .62 - gs / 2, easeOut(q)).toFixed(1)}px,0) scale(${lerp(.8, 1.06, q).toFixed(3)}) rotate(${lerp(-10, 4, q).toFixed(2)}deg)`;
+        if (inView(G.inter, G.interH)) {
+          const q = stickyP(G.inter, G.interH, y, H), N = words.length;
+          words.forEach((w, k) => { w.style.opacity = (.14 + .86 * clamp(q * 1.35 * N - k)).toFixed(3); });
+          giant.style.transform = `translate3d(0,${lerp(H * .8, H * .62 - G.giant / 2, easeOut(q)).toFixed(1)}px,0) scale(${lerp(.8, 1.06, q).toFixed(3)}) rotate(${lerp(-10, 4, q).toFixed(2)}deg)`;
+        }
 
-        // contact: the arch widens like a door opening
-        const t = easeOut(clamp((H - arch.getBoundingClientRect().top) / (H * .85)));
-        const W = innerWidth, rad = lerp(W * .27, Math.min(W * .12, 160), t);
-        arch.style.width = lerp(54, 100, t).toFixed(2) + '%';
-        arch.style.borderRadius = `${rad.toFixed(1)}px ${rad.toFixed(1)}px 0 0`;
-        archIn.style.opacity = clamp(t * 1.4 - .2).toFixed(3);
-
-        av += (-ang * 40 - av * 2.6) * dt + (vel - lastVel) * 3; lastVel = vel;
-        ang = clamp(ang + av * dt, -40, 40);
-        swing.setAttribute('transform', `rotate(${(ang + Math.sin(now / 1100) * 1.5).toFixed(2)} 150 26)`);
+        if (G.arch - y < H) {
+          // contact: the arch widens like a door opening
+          const t = easeOut(clamp((H - (G.arch - y)) / (H * .85)));
+          if (t !== archT) {
+            archT = t;
+            const rad = lerp(W * .27, Math.min(W * .12, 160), t).toFixed(1);
+            arch.style.width = lerp(54, 100, t).toFixed(2) + '%';
+            arch.style.borderRadius = `${rad}px ${rad}px 0 0`;
+            archIn.style.opacity = clamp(t * 1.4 - .2).toFixed(3);
+          }
+          av = clamp(av + (-ang * 40 - av * 2.6) * dt + kick * 3, -400, 400);
+          ang = clamp(ang + av * dt, -40, 40);
+          swing.style.transform = `rotate(${(ang + Math.sin(now / 1100) * 1.5).toFixed(2)}deg)`;
+        }
 
         requestAnimationFrame(frame);
       })(last);
