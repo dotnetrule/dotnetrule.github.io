@@ -25,7 +25,7 @@ A single public page, opened from a shared link on desktop or phone. No accounts
 - Static HTML, CSS and vanilla JS in one `index.html`; no build step. Served by GitHub Pages from `main`, custom domain via `CNAME`.
 - Google Fonts; Google Tag Manager container `GTM-N48W396B` on every page.
 - No contact route on the site, by the owner's choice: no email, no LinkedIn, no CV, no contact form.
-- Open decision: how a freelance client acts on interest without a contact route.
+- The page states this stance plainly rather than implying a contact route (decided after the first critique).
 - `templates/` holds six alternative full-page designs; they are not linked from the main page.
 - Licensed GPL-3.0.
 
