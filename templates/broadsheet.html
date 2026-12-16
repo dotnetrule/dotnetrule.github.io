@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N48W396B"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'}); // GTM's page-view trigger listens for this event
+  </script>
+  <title>Roel Verschuijten — Developer (Broadsheet)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=DM+Serif+Display:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js')</script>
+  <style>
+    :root {
+      --desk: #23201C;
+      --paper: #EFEADD;
+      --ink: #161411;
+      --mute: #5C564C;
+      --red: #C21E17;
+      --ease: cubic-bezier(.2, .8, .2, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background:
+        radial-gradient(ellipse at 50% 0%, #3a342d, transparent 70%),
+        var(--desk);
+      color: var(--ink);
+      font-family: 'Newsreader', Georgia, serif;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      padding: 4vh 3vw 8vh;
+    }
+    ::selection { background: var(--red); color: var(--paper); }
+    :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+    a { color: inherit; }
+
+    /* ── The paper itself ── */
+    .paper {
+      position: relative;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px clamp(18px, 3.4vw, 48px) 40px;
+      background: var(--paper);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .55), 0 2px 0 rgba(0, 0, 0, .2);
+      transform-origin: 50% 50vh;
+      animation: spinIn 1.5s var(--ease) both;
+    }
+    @keyframes spinIn {
+      0%   { transform: scale(.04) rotate(-1080deg); opacity: 0; }
+      15%  { opacity: 1; }
+      100% { transform: none; opacity: 1; }
+    }
+    /* newsprint fibres + centre fold */
+    .paper::before {
+      content: "";
+      position: absolute; inset: 0;
+      pointer-events: none;
+      opacity: .35;
+      mix-blend-mode: multiply;
+      background:
+        linear-gradient(90deg, transparent 49.6%, rgba(0, 0, 0, .06) 50%, transparent 50.4%),
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    }
+
+    .mono { font-family: 'Courier Prime', monospace; }
+
+    /* ── Masthead ── */
+    .ears {
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      padding-bottom: 10px;
+      font-family: 'Courier Prime', monospace;
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .ears nav { display: flex; gap: 18px; }
+    .ears nav a { text-decoration: none; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
+    .ears nav a:hover { color: var(--red); border-color: var(--red); }
+
+    .mast {
+      position: relative;
+      padding: 6px 0 4px;
+      border-top: 4px solid var(--ink);
+      text-align: center;
+    }
+    .kicker {
+      margin-top: 10px;
+      font-family: 'DM Serif Display', serif;
+      font-style: italic;
+      font-size: clamp(15px, 1.6vw, 20px);
+    }
+    h1 {
+      font-family: 'UnifrakturMaguntia', serif;
+      font-weight: 400;
+      font-size: clamp(54px, 10.6vw, 152px);
+      line-height: 1;
+      letter-spacing: -.01em;
+      text-shadow: 0 0 1px rgba(22, 20, 17, .6);
+    }
+    .dateline {
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px;
+      margin-top: 8px;
+      padding: 8px 0;
+      border-block: 1px solid var(--ink);
+      box-shadow: 0 3px 0 var(--paper), 0 4px 0 var(--ink);
+      font-family: 'Courier Prime', monospace;
+      font-size: 12px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .extra {
+      position: absolute;
+      top: 14px; right: 0;
+      display: grid; place-items: center;
+      width: clamp(92px, 10vw, 128px); aspect-ratio: 1;
+      border: 3px double var(--red);
+      border-radius: 50%;
+      color: var(--red);
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(16px, 1.8vw, 22px);
+      line-height: 1;
+      text-align: center;
+      text-transform: uppercase;
+      transform: rotate(14deg);
+      mix-blend-mode: multiply;
+      animation: stamp .5s 1.55s cubic-bezier(.5, 1.8, .6, 1) both;
+      transition: transform .8s var(--ease);
+    }
+    .extra small { display: block; margin-top: 4px; font-family: 'Courier Prime', monospace; font-size: 10px; letter-spacing: .1em; }
+    .extra:hover { transform: rotate(374deg) scale(1.1); }
+    .extra.left { left: 0; right: auto; transform: rotate(-12deg); animation-delay: 1.7s; }
+    .extra.left:hover { transform: rotate(-372deg) scale(1.1); }
+    @keyframes stamp { from { opacity: 0; scale: 3.2; filter: blur(4px); } }
+
+    /* ── Breaking ticker ── */
+    .ticker {
+      display: flex;
+      margin: 14px 0 0;
+      background: var(--red);
+      color: var(--paper);
+      overflow: hidden;
+      font-family: 'Courier Prime', monospace;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .ticker b {
+      position: relative; z-index: 1;
+      flex: none;
+      padding: 10px 16px;
+      background: var(--ink);
+      animation: flash 1.2s steps(2) infinite;
+    }
+    @keyframes flash { 50% { background: var(--red); } }
+    .ticker .track { display: flex; width: max-content; padding: 10px 0; animation: tick 34s linear infinite; }
+    .ticker .track span { padding-right: 3em; white-space: nowrap; }
+    @keyframes tick { to { transform: translateX(-50%); } }
+
+    /* ── Front page ── */
+    .front {
+      display: grid;
+      grid-template-columns: 2.1fr 1fr;
+      margin-top: 26px;
+      padding-bottom: 26px;
+      border-bottom: 3px double var(--ink);
+    }
+    .lead { padding-right: 28px; border-right: 1px solid var(--ink); }
+    .headline {
+      font-family: 'DM Serif Display', serif;
+      font-weight: 400;
+      font-size: clamp(42px, 6.6vw, 98px);
+      line-height: .92;
+      letter-spacing: -.02em;
+      text-transform: uppercase;
+    }
+    .headline em { font-style: italic; text-transform: none; color: var(--red); }
+    .dek {
+      margin: 18px 0 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--ink);
+      font-style: italic;
+      font-size: clamp(19px, 1.9vw, 24px);
+      line-height: 1.35;
+    }
+    .byline { margin-bottom: 14px; font-family: 'Courier Prime', monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+    .cols {
+      column-count: 2;
+      column-gap: 28px;
+      column-rule: 1px solid rgba(22, 20, 17, .35);
+      font-size: 17px;
+      line-height: 1.55;
+      text-align: justify;
+      hyphens: auto;
+    }
+    .cols p + p { margin-top: .8em; text-indent: 1.2em; }
+    .cols p:first-child::first-letter {
+      float: left;
+      margin: 6px 8px 0 0;
+      font-family: 'DM Serif Display', serif;
+      font-size: 78px;
+      line-height: .78;
+      color: var(--red);
+    }
+
+    .side { padding-left: 28px; }
+    .figure {
+      position: relative;
+      display: grid; place-items: center;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border: 1px solid var(--ink);
+      background-color: var(--paper);
+      background-image: radial-gradient(circle, var(--ink) 0 var(--dot, 2.2px), transparent calc(var(--dot, 2.2px) + .5px));
+      background-size: 9px 9px;
+      -webkit-mask: radial-gradient(ellipse 70% 72% at 50% 46%, #000 52%, rgba(0, 0, 0, .35) 80%);
+      mask: radial-gradient(ellipse 70% 72% at 50% 46%, #000 52%, rgba(0, 0, 0, .35) 80%);
+      transition: background-size .8s var(--ease);
+    }
+    .figure:hover { background-size: 6px 6px; }
+    .figure span {
+      padding: 0 .1em;
+      background: var(--paper);
+      font-family: 'UnifrakturMaguntia', serif;
+      font-size: clamp(90px, 11vw, 160px);
+      line-height: 1;
+      transition: transform .8s var(--ease), color .3s;
+    }
+    .figure:hover span { transform: scale(1.08) rotate(-4deg); color: var(--red); }
+    figcaption { margin-top: 8px; font-style: italic; font-size: 14px; line-height: 1.4; color: var(--mute); }
+
+    .box {
+      margin-top: 22px;
+      padding: 14px 16px;
+      border: 1px solid var(--ink);
+      outline: 1px solid var(--ink);
+      outline-offset: 3px;
+    }
+    .box h3 { font-family: 'Courier Prime', monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; padding-bottom: 8px; border-bottom: 1px solid var(--ink); margin-bottom: 8px; }
+    .box ul { list-style: none; font-size: 16px; }
+    .box li { display: flex; gap: 6px; padding: 3px 0; }
+    .box li::after { content: ""; order: 1; flex: 1; border-bottom: 1px dotted var(--mute); margin-bottom: 6px; }
+    .box li b { order: 2; font-weight: 600; }
+    .box a { text-decoration: none; }
+    .box a:hover { color: var(--red); }
+
+    /* ── Section B: works ── */
+    .section-flag {
+      display: flex; align-items: center; gap: 16px;
+      margin: 34px 0 20px;
+    }
+    .section-flag h2 {
+      flex: none;
+      padding: 4px 14px;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: 'DM Serif Display', serif;
+      font-weight: 400;
+      font-size: clamp(22px, 2.6vw, 32px);
+      text-transform: uppercase;
+      letter-spacing: .02em;
+    }
+    .section-flag::after { content: ""; flex: 1; height: 6px; border-block: 1px solid var(--ink); }
+    .section-flag span { font-family: 'Courier Prime', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+
+    .works { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .story {
+      display: flex; flex-direction: column;
+      padding: 0 24px;
+      text-decoration: none;
+      border-left: 1px solid rgba(22, 20, 17, .4);
+    }
+    .story:first-child { padding-left: 0; border-left: 0; }
+    .story:last-child { padding-right: 0; }
+    .story .tag { font-family: 'Courier Prime', monospace; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+    .story h3 {
+      margin: 8px 0 10px;
+      font-family: 'DM Serif Display', serif;
+      font-weight: 400;
+      font-size: clamp(28px, 2.8vw, 40px);
+      line-height: 1;
+    }
+    .story h3 span {
+      background: linear-gradient(var(--red), var(--red)) 0 100% / 0 3px no-repeat;
+      transition: background-size .5s var(--ease), color .3s;
+    }
+    .story:hover h3 span, .story:focus-visible h3 span { background-size: 100% 3px; color: var(--red); }
+    .story p { font-size: 17px; line-height: 1.5; }
+    .story .cont { margin-top: auto; padding-top: 14px; font-style: italic; font-size: 15px; color: var(--mute); }
+    .story .cont b { font-style: normal; font-weight: 600; color: var(--ink); transition: letter-spacing .4s var(--ease); }
+    .story:hover .cont b { letter-spacing: .04em; }
+    .story .num {
+      margin-bottom: 10px;
+      font-family: 'DM Serif Display', serif;
+      font-size: 64px;
+      line-height: .8;
+      color: transparent;
+      -webkit-text-stroke: 1px var(--ink);
+    }
+
+    /* ── Classifieds ── */
+    .classifieds {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      gap: 14px;
+    }
+    .ad {
+      position: relative;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      padding: 16px;
+      border: 1px solid var(--ink);
+      text-decoration: none;
+      transition: background .25s, color .25s, transform .4s var(--ease), box-shadow .4s var(--ease);
+    }
+    .ad:hover { background: var(--ink); color: var(--paper); transform: translate(-3px, -3px) rotate(-.6deg); box-shadow: 6px 6px 0 var(--red); }
+    .ad .label { font-family: 'Courier Prime', monospace; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .ad h3 { font-family: 'DM Serif Display', serif; font-weight: 400; font-size: 30px; line-height: 1; text-transform: uppercase; }
+    .ad p { font-size: 15px; line-height: 1.4; }
+    .ad.big { border-width: 3px; border-style: double; }
+    .ad.big h3 { font-size: clamp(22px, 2.1vw, 30px); word-break: break-word; text-transform: none; font-style: italic; }
+    .ad .go { font-family: 'Courier Prime', monospace; font-size: 13px; }
+
+    footer {
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px;
+      margin-top: 34px;
+      padding-top: 10px;
+      border-top: 4px solid var(--ink);
+      font-family: 'Courier Prime', monospace;
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    /* ── Press-roll reveal ── */
+    .js .press { clip-path: inset(0 0 100% 0); transition: clip-path 1.2s var(--ease); }
+    .js .press.in { clip-path: inset(-30px); }
+    .works .story:nth-child(2), .classifieds .ad:nth-child(2) { transition-delay: .12s; }
+    .works .story:nth-child(3), .classifieds .ad:nth-child(3) { transition-delay: .24s; }
+    .classifieds .ad:nth-child(4) { transition-delay: .36s; }
+    .classifieds .ad:hover { transition-delay: 0s; }
+
+    @media (max-width: 900px) {
+      body { padding: 0; }
+      .front { grid-template-columns: 1fr; }
+      .lead { padding-right: 0; border-right: 0; }
+      .side { padding: 26px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+      .side .box { margin-top: 0; }
+      .cols { column-count: 1; }
+      .works { grid-template-columns: 1fr; gap: 28px; }
+      .story { padding: 0 !important; border-left: 0; }
+      .story + .story { padding-top: 28px !important; border-top: 1px solid rgba(22, 20, 17, .4); }
+      .classifieds { grid-template-columns: 1fr 1fr; }
+      .ad.big { grid-column: 1 / -1; }
+      .extra { display: none; }
+      .ears nav { display: none; }
+    }
+    @media (max-width: 520px) {
+      .side { grid-template-columns: 1fr; }
+      .classifieds { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .js .press { clip-path: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <article class="paper">
+
+    <div class="ears">
+      <span>Vol. I &middot; No. 3</span>
+      <nav>
+        <a href="#works">Works, B1</a>
+        <a href="#classifieds">Classifieds, C1</a>
+      </nav>
+      <span>Price: free</span>
+    </div>
+
+    <header class="mast">
+      <div class="extra left" aria-hidden="true">Late<small>edition</small></div>
+      <p class="kicker">The Developer&rsquo;s Gazette of</p>
+      <h1>Roel Verschuijten</h1>
+      <div class="extra" aria-hidden="true">Extra!<small>extra!</small></div>
+      <div class="dateline">
+        <span id="date">Wednesday, 16 December 2026</span>
+        <span>Built, shipped &amp; written up</span>
+        <span>Forecast: 100% chance of deploys</span>
+      </div>
+    </header>
+
+    <div class="ticker" aria-hidden="true">
+      <b>Breaking</b>
+      <div class="track">
+        <span>Local developer ships three projects &#9670; Four links confirmed by sources &#9670; Work described as &ldquo;nothing crazy&rdquo; &#9670; Inbox reportedly open &#9670;</span>
+        <span>Local developer ships three projects &#9670; Four links confirmed by sources &#9670; Work described as &ldquo;nothing crazy&rdquo; &#9670; Inbox reportedly open &#9670;</span>
+      </div>
+    </div>
+
+    <main>
+      <section class="front">
+        <div class="lead">
+          <h2 class="headline">Local developer builds things, insists it&rsquo;s <em>&lsquo;nothing crazy&rsquo;</em></h2>
+          <p class="dek">&ldquo;Three projects, four links. Everything I build, in one place,&rdquo; the developer told this paper.</p>
+          <p class="byline">By our technology desk &middot; Filed from the terminal</p>
+          <div class="cols">
+            <p>In a development that surprised precisely no one, Roel Verschuijten has published a personal website. The site, described by its author as &ldquo;nothing crazy,&rdquo; lists three projects and a handful of ways to get in touch.</p>
+            <p>Chief among the works is MTG Decktag, a tool for tagging and organising Magic: The Gathering decks. It is joined by Ganymede, a side project said to be &ldquo;live and evolving,&rdquo; and by a steady column of articles on DEV about building software.</p>
+            <p>Asked whether more was planned, sources close to the keyboard declined to comment, though several noted the editor was still open.</p>
+            <p>Readers wishing to inspect the work are directed to Section&nbsp;B. Correspondence may be addressed via the Classifieds.</p>
+          </div>
+        </div>
+
+        <aside class="side">
+          <figure>
+            <div class="figure" aria-hidden="true"><span>RV</span></div>
+            <figcaption>Fig. 1 &mdash; The developer, artist&rsquo;s impression. Rendered in halftone at great expense.</figcaption>
+          </figure>
+          <div class="box">
+            <h3>In this edition</h3>
+            <ul>
+              <li><a href="#works">Selected works</a><b>B1</b></li>
+              <li><a href="#classifieds">Classifieds</a><b>C1</b></li>
+              <li><a href="mailto:hello@roelverschuijten.dev">Letters</a><b>C2</b></li>
+            </ul>
+          </div>
+        </aside>
+      </section>
+
+      <section id="works">
+        <div class="section-flag">
+          <h2>Section B &mdash; Works</h2>
+          <span>3 entries</span>
+        </div>
+        <div class="works">
+          <a class="story press" href="https://www.mtgdecktag.com" target="_blank" rel="noopener">
+            <span class="num" aria-hidden="true">01</span>
+            <span class="tag">Games &amp; tools</span>
+            <h3><span>MTG Decktag tames unruly deck piles</span></h3>
+            <p>Tagging and organising Magic: The Gathering decks. Collectors report fewer lost cards and calmer evenings.</p>
+            <span class="cont">Continued at <b>mtgdecktag.com &rarr;</b></span>
+          </a>
+          <a class="story press" href="https://ganymede-azd5ayg2fzdrccgx.westeurope-01.azurewebsites.net/" target="_blank" rel="noopener">
+            <span class="num" aria-hidden="true">02</span>
+            <span class="tag">Side projects</span>
+            <h3><span>Ganymede sighted live, still evolving</span></h3>
+            <p>A side project, live and evolving. Observers advise checking back often; it may have changed since printing.</p>
+            <span class="cont">Continued at <b>the live demo &rarr;</b></span>
+          </a>
+          <a class="story press" href="https://dev.to/roelvsio" target="_blank" rel="noopener">
+            <span class="num" aria-hidden="true">03</span>
+            <span class="tag">Opinion &amp; letters</span>
+            <h3><span>Writing on DEV: notes from the build</span></h3>
+            <p>Articles and notes about building software, filed regularly from the developer&rsquo;s desk.</p>
+            <span class="cont">Continued at <b>dev.to/roelvsio &rarr;</b></span>
+          </a>
+        </div>
+      </section>
+
+      <section id="classifieds">
+        <div class="section-flag">
+          <h2>Classifieds</h2>
+          <span>Replies welcome</span>
+        </div>
+        <div class="classifieds">
+          <a class="ad big press" href="mailto:hello@roelverschuijten.dev">
+            <span class="label">Wanted &mdash; Correspondence</span>
+            <h3>hello@roelverschuijten.dev</h3>
+            <p>Developer seeks interesting conversations. Ideas, questions and kind words all accepted. Write today.</p>
+          </a>
+          <a class="ad press" href="https://github.com/roelvsio" target="_blank" rel="noopener">
+            <span class="label">For inspection</span>
+            <h3>GitHub</h3>
+            <p>Source code, open for viewing.</p>
+            <span class="go">github.com/roelvsio &#8599;</span>
+          </a>
+          <a class="ad press" href="https://www.linkedin.com/in/roelverschuijten" target="_blank" rel="noopener">
+            <span class="label">Professional</span>
+            <h3>LinkedIn</h3>
+            <p>Work history and references.</p>
+            <span class="go">/in/roelverschuijten &#8599;</span>
+          </a>
+          <a class="ad press" href="#">
+            <span class="label">Available</span>
+            <h3>CV</h3>
+            <p>Full particulars on request.</p>
+            <span class="go">download &darr;</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>&copy; 2026 Roel Verschuijten</span>
+      <span>Printed on 100% recycled pixels</span>
+      <span>roelverschuijten.dev</span>
+    </footer>
+  </article>
+
+  <script>
+    document.getElementById('date').textContent =
+      new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) {
+        e.target.querySelectorAll('.press').forEach((el) => el.classList.add('in'));
+        io.unobserve(e.target);
+      }
+    }, { threshold: .15 });
+    // observe the grids: a fully clipped .press has no visible area, so it never "intersects"
+    document.querySelectorAll('.works, .classifieds').forEach((el) => io.observe(el));
+  </script>
+</body>
+</html>
